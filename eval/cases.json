@@ -1,0 +1,169 @@
+{
+  "suite": "gmv-marketplace-listing-mcp-v1",
+  "description": "Exercises all six marketplace listing tools and checks structured errors over MCP stdio.",
+  "cases": [
+    {
+      "id": "backend-byte-boundary",
+      "tool": "optimize_amazon_backend_keywords",
+      "title": "Fill the exact UTF-8 limit and report excluded terms",
+      "arguments": {
+        "keywords": ["茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶", "é", "余", "Steel, steel", "B012345678", "free shipping", "Acme Labs"],
+        "title": "Steel teapot",
+        "competitorBrands": ["Acme Labs"]
+      },
+      "assertions": [
+        {"path": "optimizedSearchTerms", "equals": "茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶 é"},
+        {"path": "byteLength", "equals": 249},
+        {"path": "bytesRemaining", "equals": 0},
+        {"path": "overflowTerms", "equals": ["余"]},
+        {"path": "droppedDuplicates", "equals": ["steel", "steel"]},
+        {"path": "droppedComplianceTerms", "equals": [
+          {"term": "b012345678", "reason": "asin"},
+          {"term": "free shipping", "reason": "promotional_claim"},
+          {"term": "acme labs", "reason": "competitor_brand"}
+        ]}
+      ]
+    },
+    {
+      "id": "amazon-claims",
+      "tool": "audit_marketplace_compliance",
+      "title": "Locate FDA and EPA claim triggers and category length issues",
+      "arguments": {
+        "marketplace": "amazon",
+        "title": "Steel bottle",
+        "bullets": ["It prevents cancer.", "Coating kills 99.9% of germs."],
+        "categoryLimits": {"title": 10}
+      },
+      "assertions": [
+        {"path": "complianceScore", "equals": 25},
+        {"path": "suppressionRisk", "equals": "critical"},
+        {"path": "limits", "equals": {"title": 10, "bullet": 500}},
+        {"path": "findings", "length": 3},
+        {"path": "findings[0].actualLength", "equals": 12},
+        {"path": "findings[1].code", "equals": "FDA_DISEASE_CLAIM"},
+        {"path": "findings[1].matchedText", "equals": "prevents cancer"},
+        {"path": "findings[1].offset", "equals": 3},
+        {"path": "findings[2].category", "equals": "pesticide"},
+        {"path": "findings[2].field", "equals": "bullets[1]"},
+        {"path": "findings[2].guidance", "contains": "applicable registration"}
+      ]
+    },
+    {
+      "id": "weighted-keyword-gaps",
+      "tool": "extract_keyword_root_matrix",
+      "title": "Measure coverage and rank high-frequency missing roots from PPC CSV",
+      "arguments": {
+        "csvText": "keyword,weight\nsteel tea cups,3\nsteel tea cup,1\nceramic cups,2",
+        "title": "Steel tea cup",
+        "bullets": ["Cup"]
+      },
+      "assertions": [
+        {"path": "rowCount", "equals": 3},
+        {"path": "ngrams[0].entries[0]", "equals": {"term": "cup", "n": 1, "frequency": 6, "rowCount": 3, "inListing": true}},
+        {"path": "ngrams[2].entries[0]", "equals": {"term": "steel tea cup", "n": 3, "frequency": 4, "rowCount": 2, "inListing": true}},
+        {"path": "coverage", "equals": [
+          {"n": 1, "covered": 3, "total": 4, "coverageBps": 7500},
+          {"n": 2, "covered": 2, "total": 3, "coverageBps": 6667},
+          {"n": 3, "covered": 1, "total": 1, "coverageBps": 10000}
+        ]},
+        {"path": "gapTerms", "equals": [
+          {"term": "ceramic", "n": 1, "frequency": 2, "rowCount": 1, "inListing": false},
+          {"term": "ceramic cup", "n": 2, "frequency": 2, "rowCount": 1, "inListing": false}
+        ]},
+        {"path": "keywordStuffingRatioBps", "equals": 2500}
+      ]
+    },
+    {
+      "id": "review-evidence",
+      "tool": "mine_review_voc_csv",
+      "title": "Calculate review incidence and attach evidence records to recommendations",
+      "arguments": {
+        "csvText": "rating,title,body,verified_purchase,variant\r\n2,Too small,\"It arrived damaged, too.\",true,Blue\r\n5,Great value,Easy to assemble,yes,Red\r\n4,Fine,,no,Blue"
+      },
+      "assertions": [
+        {"path": "starDistribution[1]", "equals": {"rating": 2, "count": 1, "incidenceBps": 3333}},
+        {"path": "verifiedPurchaseCount", "equals": 2},
+        {"path": "defectReviewCount", "equals": 1},
+        {"path": "defectIncidenceBps", "equals": 3333},
+        {"path": "complaintDrivers[0]", "equals": {"id": "packaging_damage", "count": 1, "evidenceRecords": [2], "incidenceBps": 3333}},
+        {"path": "delightDrivers[0].id", "equals": "instructions_setup"},
+        {"path": "recommendations[2].type", "equals": "listing_copy"},
+        {"path": "recommendations[2].evidenceRecords", "equals": [3]},
+        {"path": "variants[0]", "equals": {"variant": "Blue", "reviewCount": 2, "defectReviewCount": 1, "defectIncidenceBps": 5000}}
+      ]
+    },
+    {
+      "id": "aplus-assets",
+      "tool": "validate_aplus_listing_specs",
+      "title": "Pass standard and premium dimensions with a zoom-eligible main image",
+      "arguments": {
+        "modules": [
+          {"type": "standard_company_logo", "desktop": {"width": 600, "height": 180}},
+          {"type": "premium_full_image", "desktop": {"width": 1464, "height": 600}, "mobile": {"width": 600, "height": 450}}
+        ],
+        "mainImage": {"width": 1000, "height": 1000, "whiteBackground": true, "altText": "Steel bottle with a lid"}
+      },
+      "assertions": [
+        {"path": "passed", "equals": true},
+        {"path": "mainImage", "equals": {"zoomEligible": true, "optimalResolution": false}},
+        {"path": "checks[6]", "equals": {"field": "modules[1].mobile", "code": "MODULE_DIMENSIONS", "passed": true, "actual": {"width": 600, "height": 450}, "expected": {"width": 600, "height": 450}, "required": true}},
+        {"path": "remediations", "length": 1},
+        {"path": "remediations[0].code", "equals": "MAIN_IMAGE_OPTIMAL_RESOLUTION"},
+        {"path": "remediations[0].required", "equals": false}
+      ]
+    },
+    {
+      "id": "offer-position",
+      "tool": "compare_competitor_offer_matrix",
+      "title": "Compare landed pricing, fulfillment and multipack value",
+      "arguments": {
+        "merchant": {"sku": "M", "basePriceCents": 1200, "shippingCents": 100, "couponCents": 200, "unit": "count", "packCount": 3, "rating": "4.25", "reviewCount": 10},
+        "competitors": [
+          {"sku": "C2", "basePriceCents": 1300, "unit": "count"},
+          {"sku": "C1", "basePriceCents": 1000, "unit": "count", "packCount": 2, "rating": "4.5", "reviewCount": 50, "fulfillment": "prime"}
+        ]
+      },
+      "assertions": [
+        {"path": "merchant.landedPriceCents", "equals": 1100},
+        {"path": "merchant.unitPriceHundredthsOfCent", "equals": 36667},
+        {"path": "merchant.multipackValueIndexBps", "equals": 13636},
+        {"path": "pricePercentileBps", "equals": 5000},
+        {"path": "landedPriceGapCents", "equals": 100},
+        {"path": "landedPriceGapBps", "equals": 1000},
+        {"path": "valueLeaderBadge", "equals": "value_leader"},
+        {"path": "competitors[0].fulfillment", "equals": "prime"},
+        {"path": "differentiationLevers[2].code", "equals": "PRIME_GAP"}
+      ]
+    },
+    {
+      "id": "invalid-review-header",
+      "tool": "mine_review_voc_csv",
+      "title": "Reject unsafe CSV headers",
+      "arguments": {"csvText": "rating,title,body,__proto__\n5,Title,Body,unsafe"},
+      "expectError": true,
+      "assertions": [{"path": "error.code", "equals": "INVALID_CSV"}]
+    },
+    {
+      "id": "invalid-offer-coupon",
+      "tool": "compare_competitor_offer_matrix",
+      "title": "Reject a coupon greater than base price plus shipping",
+      "arguments": {
+        "merchant": {"sku": "M", "basePriceCents": 100, "couponCents": 101, "unit": "count"},
+        "competitors": [{"sku": "C", "basePriceCents": 100, "unit": "count"}]
+      },
+      "expectError": true,
+      "assertions": [{"path": "error.code", "equals": "INVALID_AMOUNT"}]
+    },
+    {
+      "id": "invalid-image-dimension",
+      "tool": "validate_aplus_listing_specs",
+      "title": "Return a structured error for dimensions outside the input schema",
+      "arguments": {"mainImage": {"width": -1, "height": 600, "whiteBackground": true}},
+      "expectError": true,
+      "assertions": [
+        {"path": "error.code", "equals": "INVALID_INPUT"},
+        {"path": "error.message", "contains": "mainImage.width"}
+      ]
+    }
+  ]
+}

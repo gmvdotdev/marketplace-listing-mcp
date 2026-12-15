@@ -1,0 +1,49 @@
+{
+  "name": "@gmvdotdev/marketplace-listing-mcp",
+  "version": "1.0.0",
+  "description": "Offline marketplace listing MCP for keywords, claims, review analysis, image specs and offer pricing.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "gmv-marketplace-listing-mcp": "./bin/marketplace-listing-mcp.mjs"
+  },
+  "main": "./src/server.mjs",
+  "files": [
+    "bin/",
+    "src/",
+    "glama.json",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/marketplace-listing-mcp.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "for file in bin/*.mjs src/*.mjs src/lib/*.mjs src/tools/*.mjs; do node --check \"$file\" || exit 1; done"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gmvdotdev/marketplace-listing-mcp.git"
+  },
+  "homepage": "https://gmv.dev/tools/gmv-marketplace-listing-mcp",
+  "mcpName": "dev.gmv/marketplace-listing-mcp",
+  "bugs": {
+    "url": "https://github.com/gmvdotdev/marketplace-listing-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "marketplace",
+    "amazon",
+    "listing",
+    "keywords",
+    "ecommerce",
+    "offline"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  }
+}

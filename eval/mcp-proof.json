@@ -1,0 +1,933 @@
+{
+  "kind": "mcp-v1",
+  "testedAt": "2026-12-11T16:19:44.031Z",
+  "serverName": "gmv-marketplace-listing-mcp",
+  "serverVersion": "1.0.0",
+  "protocolVersion": "2025-03-26",
+  "transport": "stdio",
+  "offlineVerified": true,
+  "dockerNetworkNoneVerified": true,
+  "runnerHost": "GMV QA MCP Harness",
+  "runnerRuntime": "Node.js v24.22.1",
+  "durationMs": 90.35,
+  "toolCount": 6,
+  "tools": [
+    {
+      "name": "optimize_amazon_backend_keywords",
+      "title": "Optimize Amazon Backend Keywords",
+      "description": "Build an Amazon backend keyword string within 249 UTF-8 bytes and report duplicate, restricted and overflow terms.",
+      "readOnly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputParams": [
+        {
+          "name": "keywords",
+          "type": "string | string[]",
+          "required": true,
+          "description": "Candidate keywords in priority order, as a string or an array of phrases."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "Current listing title.",
+          "example": "Steel teapot"
+        },
+        {
+          "name": "bullets",
+          "type": "string[]",
+          "required": false,
+          "description": "Current listing bullets."
+        },
+        {
+          "name": "competitorBrands",
+          "type": "string[]",
+          "required": false,
+          "description": "Third-party brand names or phrases to remove."
+        }
+      ],
+      "sampleInput": {
+        "keywords": [
+          "茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶",
+          "é",
+          "余",
+          "Steel, steel",
+          "B012345678",
+          "free shipping",
+          "Acme Labs"
+        ],
+        "title": "Steel teapot",
+        "competitorBrands": [
+          "Acme Labs"
+        ]
+      },
+      "sampleOutput": {
+        "optimizedSearchTerms": "茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶 é",
+        "byteLength": 249,
+        "bytesRemaining": 0,
+        "droppedDuplicates": [
+          "steel",
+          "steel"
+        ],
+        "droppedComplianceTerms": [
+          {
+            "term": "b012345678",
+            "reason": "asin"
+          },
+          {
+            "term": "free shipping",
+            "reason": "promotional_claim"
+          },
+          {
+            "term": "acme labs",
+            "reason": "competitor_brand"
+          }
+        ],
+        "overflowTerms": [
+          "余"
+        ]
+      },
+      "sampleTextPreview": "{\"optimizedSearchTerms\":\"茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶茶 é\",\"byteLength\":249,\"bytesRemaining\":0,\"droppedDuplicates\":[\"steel\",\"steel\"],\"droppedComplianceTerms\":[{\"term\":\"b012345678\",\"reason\":\"asin\"},{\"term\":\"free shipping\",\"reason\":\"promotional_claim\"},{\"term\":\"acme labs\",\"reason\":\"competitor_brand\"}],\"overflowTerms\":[\"余\"]}",
+      "durationMs": 3.64,
+      "assertionsPassed": 7,
+      "assertionsTotal": 7
+    },
+    {
+      "name": "audit_marketplace_compliance",
+      "title": "Audit Marketplace Listing Compliance",
+      "description": "Screen listing text for disease, pesticide, intellectual property, promotional, format and length issues with remediation guidance.",
+      "readOnly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputParams": [
+        {
+          "name": "marketplace",
+          "type": "string",
+          "required": true,
+          "description": "Marketplace to screen.",
+          "example": "amazon"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Listing title.",
+          "example": "Steel bottle"
+        },
+        {
+          "name": "bullets",
+          "type": "string[]",
+          "required": false,
+          "description": "Listing bullet text."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Listing description.",
+          "example": ""
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": false,
+          "description": "Optional category label."
+        },
+        {
+          "name": "categoryLimits",
+          "type": "object",
+          "required": false,
+          "description": "Optional category title and per-bullet caps. Lower limits take precedence."
+        },
+        {
+          "name": "epaRegistrationNumber",
+          "type": "string",
+          "required": false,
+          "description": "EPA registration number supplied by the merchant, when applicable."
+        }
+      ],
+      "sampleInput": {
+        "marketplace": "amazon",
+        "title": "Steel bottle",
+        "bullets": [
+          "It prevents cancer.",
+          "Coating kills 99.9% of germs."
+        ],
+        "categoryLimits": {
+          "title": 10
+        }
+      },
+      "sampleOutput": {
+        "marketplace": "amazon",
+        "limits": {
+          "title": 10,
+          "bullet": 500
+        },
+        "complianceScore": 25,
+        "suppressionRisk": "critical",
+        "findings": [
+          {
+            "code": "FIELD_LENGTH_EXCEEDED",
+            "category": "length",
+            "severity": "high",
+            "field": "title",
+            "actualLength": 12,
+            "limit": 10,
+            "guidance": "Shorten this field to 10 characters or fewer."
+          },
+          {
+            "code": "FDA_DISEASE_CLAIM",
+            "category": "medical",
+            "severity": "critical",
+            "field": "bullets[0]",
+            "matchedText": "prevents cancer",
+            "offset": 3,
+            "guidance": "Describe the product and its substantiated features without disease-treatment or prevention claims."
+          },
+          {
+            "code": "EPA_PESTICIDE_CLAIM",
+            "category": "pesticide",
+            "severity": "high",
+            "field": "bullets[1]",
+            "matchedText": "kills 99.9% of germs",
+            "offset": 8,
+            "guidance": "Describe material or cleaning instructions. Use a pesticide claim only when supported by the applicable registration and approved labeling."
+          }
+        ]
+      },
+      "sampleTextPreview": "{\"marketplace\":\"amazon\",\"limits\":{\"title\":10,\"bullet\":500},\"complianceScore\":25,\"suppressionRisk\":\"critical\",\"findings\":[{\"code\":\"FIELD_LENGTH_EXCEEDED\",\"category\":\"length\",\"severity\":\"high\",\"field\":\"title\",\"actualLength\":12,\"limit\":10,\"guidance\":\"Shorten this field to 10 characters or fewer.\"},{\"code\":\"FDA_DISEASE_CLAIM\",\"category\":\"medical\",\"severity\":\"critical\",\"field\":\"bullets[0]\",\"matchedText\":\"prevents cancer\",\"offset\":3,\"guidance\":\"Describe the product and its substantiated features wi...",
+      "durationMs": 2.43,
+      "assertionsPassed": 12,
+      "assertionsTotal": 12
+    },
+    {
+      "name": "extract_keyword_root_matrix",
+      "title": "Extract Keyword Root Matrix",
+      "description": "Rank one-, two- and three-word roots from search, PPC or competitor data and find coverage gaps and listing repetition.",
+      "readOnly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputParams": [
+        {
+          "name": "terms",
+          "type": "array",
+          "required": false,
+          "description": "Search phrases, PPC rows with optional weights, or competitor titles."
+        },
+        {
+          "name": "csvText",
+          "type": "string",
+          "required": false,
+          "description": "CSV with term, search_term, keyword, or title and optional integer weight. Provide either terms or csvText.",
+          "example": "keyword,weight\nsteel tea cups,3\nsteel tea cup,1\nceramic cups,2"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "Current listing title.",
+          "example": "Steel tea cup"
+        },
+        {
+          "name": "bullets",
+          "type": "string[]",
+          "required": false,
+          "description": "Current listing bullets."
+        },
+        {
+          "name": "backendTerms",
+          "type": "string",
+          "required": false,
+          "description": "Current backend search terms.",
+          "example": ""
+        },
+        {
+          "name": "minFrequency",
+          "type": "integer",
+          "required": false,
+          "description": "Minimum weighted occurrences to qualify as a gap.",
+          "example": 2
+        },
+        {
+          "name": "topN",
+          "type": "integer",
+          "required": false,
+          "description": "Maximum entries per n-gram band and in gapTerms.",
+          "example": 25
+        }
+      ],
+      "sampleInput": {
+        "csvText": "keyword,weight\nsteel tea cups,3\nsteel tea cup,1\nceramic cups,2",
+        "title": "Steel tea cup",
+        "bullets": [
+          "Cup"
+        ]
+      },
+      "sampleOutput": {
+        "rowCount": 3,
+        "sourceTokens": 8,
+        "ngrams": [
+          {
+            "n": 1,
+            "entries": [
+              {
+                "term": "cup",
+                "n": 1,
+                "frequency": 6,
+                "rowCount": 3,
+                "inListing": true
+              },
+              {
+                "term": "steel",
+                "n": 1,
+                "frequency": 4,
+                "rowCount": 2,
+                "inListing": true
+              },
+              {
+                "term": "tea",
+                "n": 1,
+                "frequency": 4,
+                "rowCount": 2,
+                "inListing": true
+              },
+              {
+                "term": "ceramic",
+                "n": 1,
+                "frequency": 2,
+                "rowCount": 1,
+                "inListing": false
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "entries": [
+              {
+                "term": "steel tea",
+                "n": 2,
+                "frequency": 4,
+                "rowCount": 2,
+                "inListing": true
+              },
+              {
+                "term": "tea cup",
+                "n": 2,
+                "frequency": 4,
+                "rowCount": 2,
+                "inListing": true
+              },
+              {
+                "term": "ceramic cup",
+                "n": 2,
+                "frequency": 2,
+                "rowCount": 1,
+                "inListing": false
+              }
+            ]
+          },
+          {
+            "n": 3,
+            "entries": [
+              {
+                "term": "steel tea cup",
+                "n": 3,
+                "frequency": 4,
+                "rowCount": 2,
+                "inListing": true
+              }
+            ]
+          }
+        ],
+        "coverage": [
+          {
+            "n": 1,
+            "covered": 3,
+            "total": 4,
+            "coverageBps": 7500
+          },
+          {
+            "n": 2,
+            "covered": 2,
+            "total": 3,
+            "coverageBps": 6667
+          },
+          {
+            "n": 3,
+            "covered": 1,
+            "total": 1,
+            "coverageBps": 10000
+          }
+        ],
+        "gapTerms": [
+          {
+            "term": "ceramic",
+            "n": 1,
+            "frequency": 2,
+            "rowCount": 1,
+            "inListing": false
+          },
+          {
+            "term": "ceramic cup",
+            "n": 2,
+            "frequency": 2,
+            "rowCount": 1,
+            "inListing": false
+          }
+        ],
+        "listingTokenCount": 4,
+        "keywordStuffingRatioBps": 2500
+      },
+      "sampleTextPreview": "{\"rowCount\":3,\"sourceTokens\":8,\"ngrams\":[{\"n\":1,\"entries\":[{\"term\":\"cup\",\"n\":1,\"frequency\":6,\"rowCount\":3,\"inListing\":true},{\"term\":\"steel\",\"n\":1,\"frequency\":4,\"rowCount\":2,\"inListing\":true},{\"term\":\"tea\",\"n\":1,\"frequency\":4,\"rowCount\":2,\"inListing\":true},{\"term\":\"ceramic\",\"n\":1,\"frequency\":2,\"rowCount\":1,\"inListing\":false}]},{\"n\":2,\"entries\":[{\"term\":\"steel tea\",\"n\":2,\"frequency\":4,\"rowCount\":2,\"inListing\":true},{\"term\":\"tea cup\",\"n\":2,\"frequency\":4,\"rowCount\":2,\"inListing\":true},{\"term\":\"ce...",
+      "durationMs": 0.83,
+      "assertionsPassed": 7,
+      "assertionsTotal": 7
+    },
+    {
+      "name": "mine_review_voc_csv",
+      "title": "Mine Review Voice of Customer CSV",
+      "description": "Summarize review ratings, complaint and delight patterns, exact incidence rates and recommendations linked to supplied review records.",
+      "readOnly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputParams": [
+        {
+          "name": "csvText",
+          "type": "string",
+          "required": true,
+          "description": "Review CSV with rating, title and body, plus optional verified_purchase and variant.",
+          "example": "rating,title,body,verified_purchase,variant\r\n2,Too small,\"It arrived damaged, too.\",true,Blue\r\n5,Great value,Easy to assemble,yes,Red\r\n4,Fine,,no,Blue"
+        }
+      ],
+      "sampleInput": {
+        "csvText": "rating,title,body,verified_purchase,variant\r\n2,Too small,\"It arrived damaged, too.\",true,Blue\r\n5,Great value,Easy to assemble,yes,Red\r\n4,Fine,,no,Blue"
+      },
+      "sampleOutput": {
+        "reviewCount": 3,
+        "verifiedPurchaseCount": 2,
+        "knownVerificationCount": 3,
+        "starDistribution": [
+          {
+            "rating": 1,
+            "count": 0,
+            "incidenceBps": 0
+          },
+          {
+            "rating": 2,
+            "count": 1,
+            "incidenceBps": 3333
+          },
+          {
+            "rating": 3,
+            "count": 0,
+            "incidenceBps": 0
+          },
+          {
+            "rating": 4,
+            "count": 1,
+            "incidenceBps": 3333
+          },
+          {
+            "rating": 5,
+            "count": 1,
+            "incidenceBps": 3333
+          }
+        ],
+        "defectReviewCount": 1,
+        "defectIncidenceBps": 3333,
+        "complaintDrivers": [
+          {
+            "id": "packaging_damage",
+            "count": 1,
+            "evidenceRecords": [
+              2
+            ],
+            "incidenceBps": 3333
+          },
+          {
+            "id": "sizing_fit",
+            "count": 1,
+            "evidenceRecords": [
+              2
+            ],
+            "incidenceBps": 3333
+          }
+        ],
+        "delightDrivers": [
+          {
+            "id": "instructions_setup",
+            "count": 1,
+            "evidenceRecords": [
+              3
+            ],
+            "incidenceBps": 3333
+          },
+          {
+            "id": "price_value",
+            "count": 1,
+            "evidenceRecords": [
+              3
+            ],
+            "incidenceBps": 3333
+          }
+        ],
+        "variants": [
+          {
+            "variant": "Blue",
+            "reviewCount": 2,
+            "defectReviewCount": 1,
+            "defectIncidenceBps": 5000
+          },
+          {
+            "variant": "Red",
+            "reviewCount": 1,
+            "defectReviewCount": 0,
+            "defectIncidenceBps": 0
+          }
+        ],
+        "recommendations": [
+          {
+            "type": "faq",
+            "driver": "packaging_damage",
+            "evidenceRecords": [
+              2
+            ],
+            "guidance": "Describe protective packaging where confirmed and explain how to report damage on arrival."
+          },
+          {
+            "type": "faq",
+            "driver": "sizing_fit",
+            "evidenceRecords": [
+              2
+            ],
+            "guidance": "Add actual dimensions or measurements and explain how to choose a size or check fit."
+          },
+          {
+            "type": "listing_copy",
+            "driver": "instructions_setup",
+            "evidenceRecords": [
+              3
+            ],
+            "guidance": "Show actual setup steps or included instructions."
+          },
+          {
+            "type": "listing_copy",
+            "driver": "price_value",
+            "evidenceRecords": [
+              3
+            ],
+            "guidance": "Clarify which features and quantities are included at the stated price."
+          }
+        ]
+      },
+      "sampleTextPreview": "{\"reviewCount\":3,\"verifiedPurchaseCount\":2,\"knownVerificationCount\":3,\"starDistribution\":[{\"rating\":1,\"count\":0,\"incidenceBps\":0},{\"rating\":2,\"count\":1,\"incidenceBps\":3333},{\"rating\":3,\"count\":0,\"incidenceBps\":0},{\"rating\":4,\"count\":1,\"incidenceBps\":3333},{\"rating\":5,\"count\":1,\"incidenceBps\":3333}],\"defectReviewCount\":1,\"defectIncidenceBps\":3333,\"complaintDrivers\":[{\"id\":\"packaging_damage\",\"count\":1,\"evidenceRecords\":[2],\"incidenceBps\":3333},{\"id\":\"sizing_fit\",\"count\":1,\"evidenceRecords\":[2],...",
+      "durationMs": 2.22,
+      "assertionsPassed": 12,
+      "assertionsTotal": 12
+    },
+    {
+      "name": "validate_aplus_listing_specs",
+      "title": "Validate Amazon A+ Listing Specs",
+      "description": "Check A+ module pixels, main image zoom and background metadata, aspect ratio and alt text.",
+      "readOnly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputParams": [
+        {
+          "name": "modules",
+          "type": "object[]",
+          "required": false,
+          "description": "A+ module images, including a separate mobile asset for premium full image."
+        },
+        {
+          "name": "mainImage",
+          "type": "object",
+          "required": false,
+          "description": "Main image dimensions, alt text and merchant-confirmed white background flag."
+        }
+      ],
+      "sampleInput": {
+        "modules": [
+          {
+            "type": "standard_company_logo",
+            "desktop": {
+              "width": 600,
+              "height": 180
+            }
+          },
+          {
+            "type": "premium_full_image",
+            "desktop": {
+              "width": 1464,
+              "height": 600
+            },
+            "mobile": {
+              "width": 600,
+              "height": 450
+            }
+          }
+        ],
+        "mainImage": {
+          "width": 1000,
+          "height": 1000,
+          "whiteBackground": true,
+          "altText": "Steel bottle with a lid"
+        }
+      },
+      "sampleOutput": {
+        "passed": true,
+        "mainImage": {
+          "zoomEligible": true,
+          "optimalResolution": false
+        },
+        "checks": [
+          {
+            "field": "modules[0].desktop",
+            "code": "MODULE_DIMENSIONS",
+            "passed": true,
+            "actual": {
+              "width": 600,
+              "height": 180
+            },
+            "expected": {
+              "width": 600,
+              "height": 180
+            },
+            "required": true
+          },
+          {
+            "field": "modules[0].desktop",
+            "code": "ALT_TEXT_LENGTH",
+            "passed": true,
+            "actual": 0,
+            "expected": {
+              "max": 100
+            },
+            "required": true
+          },
+          {
+            "field": "modules[0].desktop",
+            "code": "ALT_TEXT_STUFFING",
+            "passed": true,
+            "actual": false,
+            "expected": false,
+            "required": true
+          },
+          {
+            "field": "modules[1].desktop",
+            "code": "MODULE_DIMENSIONS",
+            "passed": true,
+            "actual": {
+              "width": 1464,
+              "height": 600
+            },
+            "expected": {
+              "width": 1464,
+              "height": 600
+            },
+            "required": true
+          },
+          {
+            "field": "modules[1].desktop",
+            "code": "ALT_TEXT_LENGTH",
+            "passed": true,
+            "actual": 0,
+            "expected": {
+              "max": 100
+            },
+            "required": true
+          },
+          {
+            "field": "modules[1].desktop",
+            "code": "ALT_TEXT_STUFFING",
+            "passed": true,
+            "actual": false,
+            "expected": false,
+            "required": true
+          },
+          {
+            "field": "modules[1].mobile",
+            "code": "MODULE_DIMENSIONS",
+            "passed": true,
+            "actual": {
+              "width": 600,
+              "height": 450
+            },
+            "expected": {
+              "width": 600,
+              "height": 450
+            },
+            "required": true
+          },
+          {
+            "field": "modules[1].mobile",
+            "code": "ALT_TEXT_LENGTH",
+            "passed": true,
+            "actual": 0,
+            "expected": {
+              "max": 100
+            },
+            "required": true
+          },
+          {
+            "field": "modules[1].mobile",
+            "code": "ALT_TEXT_STUFFING",
+            "passed": true,
+            "actual": false,
+            "expected": false,
+            "required": true
+          },
+          {
+            "field": "mainImage",
+            "code": "MAIN_IMAGE_ZOOM",
+            "passed": true,
+            "actual": 1000,
+            "expected": {
+              "min": 1000
+            },
+            "required": true
+          },
+          {
+            "field": "mainImage",
+            "code": "MAIN_IMAGE_OPTIMAL_RESOLUTION",
+            "passed": false,
+            "actual": 1000,
+            "expected": {
+              "min": 1600
+            },
+            "required": false
+          },
+          {
+            "field": "mainImage",
+            "code": "MAIN_IMAGE_WHITE_BACKGROUND",
+            "passed": true,
+            "actual": true,
+            "expected": true,
+            "required": true
+          },
+          {
+            "field": "mainImage",
+            "code": "MAIN_IMAGE_ASPECT_RATIO",
+            "passed": true,
+            "actual": {
+              "width": 1000,
+              "height": 1000
+            },
+            "expected": {
+              "maxLongToShort": 2
+            },
+            "required": true
+          },
+          {
+            "field": "mainImage",
+            "code": "ALT_TEXT_LENGTH",
+            "passed": true,
+            "actual": 23,
+            "expected": {
+              "max": 100
+            },
+            "required": true
+          },
+          {
+            "field": "mainImage",
+            "code": "ALT_TEXT_STUFFING",
+            "passed": true,
+            "actual": false,
+            "expected": false,
+            "required": true
+          }
+        ],
+        "remediations": [
+          {
+            "field": "mainImage",
+            "code": "MAIN_IMAGE_OPTIMAL_RESOLUTION",
+            "required": false,
+            "guidance": "Use at least 1,600 px on the longest side for the optimal zoom target."
+          }
+        ]
+      },
+      "sampleTextPreview": "{\"passed\":true,\"mainImage\":{\"zoomEligible\":true,\"optimalResolution\":false},\"checks\":[{\"field\":\"modules[0].desktop\",\"code\":\"MODULE_DIMENSIONS\",\"passed\":true,\"actual\":{\"width\":600,\"height\":180},\"expected\":{\"width\":600,\"height\":180},\"required\":true},{\"field\":\"modules[0].desktop\",\"code\":\"ALT_TEXT_LENGTH\",\"passed\":true,\"actual\":0,\"expected\":{\"max\":100},\"required\":true},{\"field\":\"modules[0].desktop\",\"code\":\"ALT_TEXT_STUFFING\",\"passed\":true,\"actual\":false,\"expected\":false,\"required\":true},{\"field\":\"...",
+      "durationMs": 0.6,
+      "assertionsPassed": 10,
+      "assertionsTotal": 10
+    },
+    {
+      "name": "compare_competitor_offer_matrix",
+      "title": "Compare Competitor Offer Matrix",
+      "description": "Compare delivered and unit pricing, marketplace fulfillment and review data across a merchant SKU and up to twenty competitors.",
+      "readOnly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputParams": [
+        {
+          "name": "merchant",
+          "type": "object",
+          "required": true,
+          "description": "Merchant SKU and offer in integer cents. Quantity per pack allows up to three decimals and rating allows two."
+        },
+        {
+          "name": "competitors",
+          "type": "object[]",
+          "required": true,
+          "description": "One to twenty distinct competitor SKUs in the same currency."
+        }
+      ],
+      "sampleInput": {
+        "merchant": {
+          "sku": "M",
+          "basePriceCents": 1200,
+          "shippingCents": 100,
+          "couponCents": 200,
+          "unit": "count",
+          "packCount": 3,
+          "rating": "4.25",
+          "reviewCount": 10
+        },
+        "competitors": [
+          {
+            "sku": "C2",
+            "basePriceCents": 1300,
+            "unit": "count"
+          },
+          {
+            "sku": "C1",
+            "basePriceCents": 1000,
+            "unit": "count",
+            "packCount": 2,
+            "rating": "4.5",
+            "reviewCount": 50,
+            "fulfillment": "prime"
+          }
+        ]
+      },
+      "sampleOutput": {
+        "merchant": {
+          "sku": "M",
+          "landedPriceCents": 1100,
+          "unit": "count",
+          "packCount": 3,
+          "quantityThousandths": 3000,
+          "unitPriceCents": 367,
+          "unitPriceHundredthsOfCent": 36667,
+          "ratingHundredths": 425,
+          "reviewCount": 10,
+          "fulfillment": "unknown",
+          "multipackValueIndexBps": 13636
+        },
+        "competitors": [
+          {
+            "sku": "C1",
+            "landedPriceCents": 1000,
+            "unit": "count",
+            "packCount": 2,
+            "quantityThousandths": 2000,
+            "unitPriceCents": 500,
+            "unitPriceHundredthsOfCent": 50000,
+            "ratingHundredths": 450,
+            "reviewCount": 50,
+            "fulfillment": "prime",
+            "multipackValueIndexBps": 10000
+          },
+          {
+            "sku": "C2",
+            "landedPriceCents": 1300,
+            "unit": "count",
+            "packCount": 1,
+            "quantityThousandths": 1000,
+            "unitPriceCents": 1300,
+            "unitPriceHundredthsOfCent": 130000,
+            "ratingHundredths": null,
+            "reviewCount": null,
+            "fulfillment": "unknown",
+            "multipackValueIndexBps": 3846
+          }
+        ],
+        "competitorCount": 2,
+        "lowestLandedPriceSku": "C1",
+        "comparableUnitCompetitorCount": 2,
+        "lowestUnitPriceSku": "C1",
+        "pricePercentileBps": 5000,
+        "landedPriceGapCents": 100,
+        "landedPriceGapBps": 1000,
+        "valueLeader": true,
+        "valueLeaderBadge": "value_leader",
+        "differentiationLevers": [
+          {
+            "code": "LANDED_PRICE_PREMIUM",
+            "benchmarkSku": "C1",
+            "guidance": "Review the delivered price and make any verified premium features easy to compare."
+          },
+          {
+            "code": "UNIT_VALUE_LEADER",
+            "benchmarkSku": "C1",
+            "guidance": "Display the pack size and comparable price per unit prominently."
+          },
+          {
+            "code": "PRIME_GAP",
+            "guidance": "Make the actual fulfillment method and estimated delivery date easy to find."
+          },
+          {
+            "code": "RATING_GAP",
+            "guidance": "Investigate recurring complaints in existing customer feedback."
+          },
+          {
+            "code": "REVIEW_COUNT_GAP",
+            "guidance": "Use the marketplace’s permitted review request process to collect more customer feedback."
+          }
+        ]
+      },
+      "sampleTextPreview": "{\"merchant\":{\"sku\":\"M\",\"landedPriceCents\":1100,\"unit\":\"count\",\"packCount\":3,\"quantityThousandths\":3000,\"unitPriceCents\":367,\"unitPriceHundredthsOfCent\":36667,\"ratingHundredths\":425,\"reviewCount\":10,\"fulfillment\":\"unknown\",\"multipackValueIndexBps\":13636},\"competitors\":[{\"sku\":\"C1\",\"landedPriceCents\":1000,\"unit\":\"count\",\"packCount\":2,\"quantityThousandths\":2000,\"unitPriceCents\":500,\"unitPriceHundredthsOfCent\":50000,\"ratingHundredths\":450,\"reviewCount\":50,\"fulfillment\":\"prime\",\"multipackValueInde...",
+      "durationMs": 0.72,
+      "assertionsPassed": 12,
+      "assertionsTotal": 12
+    }
+  ],
+  "assertionsPassed": 60,
+  "assertionsTotal": 60,
+  "summaryMetrics": [
+    {
+      "label": "Verified tools",
+      "value": 6,
+      "tone": "positive"
+    },
+    {
+      "label": "Real stdio calls",
+      "value": "9/9 passed",
+      "tone": "positive"
+    },
+    {
+      "label": "Assertions",
+      "value": "60/60 passed",
+      "tone": "positive"
+    },
+    {
+      "label": "Mode",
+      "value": "Offline stdio · Read-only",
+      "tone": "neutral"
+    }
+  ]
+}
