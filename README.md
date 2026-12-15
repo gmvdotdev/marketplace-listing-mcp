@@ -1,5 +1,7 @@
 # GMV Marketplace Listing MCP (Offline)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gmvdotdev-marketplace-listing-mcp-4fa89b3e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gmvdotdev-marketplace-listing-mcp-4fa89b3e)
+
 GMV Marketplace Listing MCP runs six deterministic, read-only marketplace listing tools over local stdio. It requires Node.js 20 or later and has no runtime network access, credentials, or marketplace account requirements.
 
 [Tool documentation and verified traces](https://gmv.dev/tools/gmv-marketplace-listing-mcp) · [Source repository](https://github.com/gmvdotdev/marketplace-listing-mcp) · MCP Registry ID `dev.gmv/marketplace-listing-mcp`
